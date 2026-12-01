@@ -1,17 +1,34 @@
-# Defacto2, database
+# Defacto2's database
 
-The Defacto2 database collects thousands of records documenting the history of the PC Scene and is 
-the data powers the famed [Defacto2](https://defacto2.net) website.
+The Defacto2 database houses many thousands of records documenting the history of the PC Scene 
+and it is the data powers the famed **[Defacto2](https://defacto2.net)** website.
 
-> There are <ins>daily exports</ins> of the **SQL database**.
->
-> [**DOWNLOAD**: defacto2.net/sql/files.sql](https://defacto2.net/sql/files.sql).
->
-> [PostgreSQL](https://www.postgresql.org) 16+ is recommended for compatibility.
+---
+
+### &copy; Copyright and licensing
+
+This database uses the **Creative Commons Attribution 4.0 International** license.
+
+It enables you to use the content with your projects. 
+The license is a liberal implementation of copyright - you are free to use the original content as-is or modify it to your needs.
+
+The only requirement: **You must give credit** to defacto2.net for _each piece_ of content you use. This attribution can be placed on the content itself or in a separate file.
+
+---
+
+### Daily downloads
+
+There are daily exports of the SQL database:
+
+### [DOWNLOAD : defacto2-files.sql](https://defacto2.net/sql/files.sql)
+
+While the download is an SQL file, [PostgreSQL](https://www.postgresql.org) 16+ is recommended for usability.
 
 > [!TIP]
 > There is a **RESTful** API available.<br>
-> [defacto2.net/api](https://defacto2.net/api).
+> [**defacto2/api**](https://defacto2.net/api).
+
+---
 
 ### First time setup
 
@@ -51,6 +68,8 @@ psql --username=postgres --dbname='defacto2_ps' --command='SELECT COUNT(*) FROM 
 > [!TIP]
 > The count result will depend on the latest export which will not be 50000 exactly.
 
+---
+
 ### Update records with the latest data
 
 Download and import the latest SQL file.
@@ -60,6 +79,8 @@ cd ~
 curl https://defacto2.net/sql/files.sql --output files.sql
 psql --username=postgres --dbname=defacto2_ps --file=files.sql
 ```
+
+---
 
 ### Update a Docker container with the latest data
 
